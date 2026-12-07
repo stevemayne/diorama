@@ -5,6 +5,6 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
-    "build": "mkdir -p dist && cp -R index.html style.css favicon.svg src vendor dist/"
+    "build": "node build.js"
   }
 }

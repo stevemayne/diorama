@@ -16,6 +16,8 @@ Open **http://localhost:5177** in a WebGL 2 browser. Node.js and npm are the onl
 
 Run `npm run build` from the project directory to generate the static site in `dist/`.
 
+For sharing previews, set `SITE_URL` to the public directory URL when building, for example `SITE_URL=https://example.com/diorama/ npm run build`. Cloudflare Pages builds can also use the provided `CF_PAGES_URL`. With either URL, the build writes absolute page and image links into the HTML.
+
 ## Explore
 
 - Drag with a mouse or one finger to orbit. Scroll or pinch to zoom. The slow orbit resumes after about five seconds without input.
