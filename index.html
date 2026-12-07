@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0e0f" />
+    <link rel="icon" href="./favicon.svg" />
+    <title>Camden Town — Strata Atlas</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 34 34" aria-hidden="true">
+          <path d="M3 11 17 3l14 8-14 8z M3 17l14 8 14-8 M3 23l14 8 14-8" /></svg
+        >STRATA<span>ATLAS</span>
+      </div>
+      <div class="header-right">
+        <span class="live"><i></i><span id="status">Simulation live</span></span
+        ><button class="notes" id="notes">
+          <svg viewBox="0 0 20 20"><path d="M4 3h11v14H4zM7 3v14m2-10h4m-4 3h4" /></svg>Field notes
+        </button>
+      </div>
+    </header>
+    <main id="stage">
+      <canvas
+        id="world"
+        tabindex="0"
+        aria-label="Interactive three-dimensional cutaway of Camden Town. Drag to orbit, scroll or pinch to zoom. Use the arrow keys to orbit."
+      ></canvas>
+      <section class="title">
+        <div class="eyebrow"><b></b> London underground</div>
+        <h1>Camden Town<span>.</span></h1>
+        <p>Night-time station cutaway</p>
+      </section>
+      <aside class="levels">
+        <h2>Section view</h2>
+        <div id="levels"></div>
+      </aside>
+      <div class="compass" aria-hidden="true">
+        <div class="dial">
+          <span>N</span
+          ><svg id="needle" viewBox="0 0 40 40">
+            <path d="m20 6 4 14-4-2-4 2z" fill="#e0a87c" />
+            <path d="m20 34 4-14-4 2-4-2z" fill="#63686a" />
+          </svg>
+        </div>
+        <div>Orbit <span id="bearing">026°</span></div>
+      </div>
+      <div class="toolbar" aria-label="Simulation controls">
+        <button id="play" aria-label="Pause simulation" title="Pause simulation"></button
+        ><span class="divider"></span
+        ><button id="minus" aria-label="Zoom out" title="Zoom out"></button
+        ><button id="plus" aria-label="Zoom in" title="Zoom in"></button
+        ><span class="divider"></span
+        ><button id="home" aria-label="Reset view" title="Reset view"></button>
+      </div>
+      <div id="loading" role="status">Constructing Camden Town…</div>
+    </main>
+    <footer>
+      <div class="location">
+        <svg viewBox="0 0 20 20">
+          <path d="M10 18s6-6.4 6-11A6 6 0 0 0 4 7c0 4.6 6 11 6 11Z" />
+          <circle cx="10" cy="7.5" r="2" /></svg
+        ><span>51.5392° N &nbsp; 0.1426° W</span>
+      </div>
+      <div class="hints">
+        <span class="desktop">Drag to orbit <b>·</b> Scroll to zoom</span
+        ><span class="touch">Drag to orbit <b>·</b> Pinch to zoom</span>
+      </div>
+      <div class="time">
+        <span class="moon">☾</span> Local time <strong id="time">21:48</strong>
+      </div>
+    </footer>
+    <dialog id="notebook">
+      <form method="dialog"><button aria-label="Close field notes" class="close">×</button></form>
+      <div class="eyebrow"><b></b>Field notes</div>
+      <h2>Camden Town</h2>
+      <p>
+        A night section through Camden High Street and the Northern line. The station layout and
+        depths are compressed to reveal the journey from pavement to platform.
+      </p>
+      <dl>
+        <dt>Street level</dt>
+        <dd>
+          Shop windows and street lamps light the crossing. Traffic waits while pedestrians pass.
+        </dd>
+        <dt>Ticket hall</dt>
+        <dd>Follow the stairs to the gates and the moving escalators down to the platform.</dd>
+        <dt>Upper platform</dt>
+        <dd>
+          Watch the headlights emerge from the tunnel. Passengers alight before the waiting crowd
+          boards.
+        </dd>
+        <dt>Deep line</dt>
+        <dd>A second train crosses under the main platform, visible through the exposed tunnel.</dd>
+      </dl>
+    </dialog>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
