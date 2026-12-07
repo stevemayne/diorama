@@ -20,20 +20,6 @@ function icon(id, name) {
 }
 icon('play', 'pause');
 ['minus', 'plus', 'home'].forEach((id) => icon(id, id));
-const notes = $('notebook');
-$('notes').onclick = () => notes.showModal();
-notes.onclick = (e) => {
-  if (
-    e.target === notes &&
-    !(
-      e.clientX >= notes.getBoundingClientRect().left &&
-      e.clientX <= notes.getBoundingClientRect().right &&
-      e.clientY >= notes.getBoundingClientRect().top &&
-      e.clientY <= notes.getBoundingClientRect().bottom
-    )
-  )
-    notes.close();
-};
 const levels = [
   ['Overview', -3.82, 1],
   ['Street level', 2.0, 1.52],
@@ -96,8 +82,6 @@ $('plus').onclick = () => setZoom(1.22);
 $('minus').onclick = () => setZoom(1 / 1.22);
 function pause() {
   paused = !paused;
-  document.body.classList.toggle('paused', paused);
-  $('status').textContent = paused ? 'Simulation paused' : 'Simulation live';
   icon('play', paused ? 'play' : 'pause');
   $('play').setAttribute('aria-label', paused ? 'Play simulation' : 'Pause simulation');
   $('play').title = $('play').getAttribute('aria-label');
@@ -280,7 +264,7 @@ function run() {
   function draw(now) {
     const dt = prev ? Math.min(0.15, (now - prev) / 1000) : 0;
     prev = now;
-    if (!paused && !notes.open) {
+    if (!paused) {
       time += dt;
       if (!pointers.size && now - lastInput > 4800) wantedAngle += 0.015 * dt;
     }

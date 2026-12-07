@@ -10,7 +10,11 @@ From this directory, run:
 npm start
 ```
 
-Open **http://localhost:5173** in a WebGL 2 browser. Node.js and npm are the only prerequisites. Three.js is included in `vendor/`, so startup works offline without installing packages. To use another port, run `npm start -- --port 8080`.
+Open **http://localhost:5177** in a WebGL 2 browser. Node.js and npm are the only prerequisites. Three.js is included in `vendor/`, so startup works offline without installing packages. To use another port, run `npm start -- --port 8080`.
+
+## Build
+
+Run `npm run build` from the project directory to generate the static site in `dist/`.
 
 ## Explore
 

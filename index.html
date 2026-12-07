@@ -5,34 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0c0e0f" />
     <link rel="icon" href="./favicon.svg" />
-    <title>Camden Town — Strata Atlas</title>
+    <title>Station diorama</title>
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <header>
-      <div class="brand">
-        <svg viewBox="0 0 34 34" aria-hidden="true">
-          <path d="M3 11 17 3l14 8-14 8z M3 17l14 8 14-8 M3 23l14 8 14-8" /></svg
-        >STRATA<span>ATLAS</span>
-      </div>
-      <div class="header-right">
-        <span class="live"><i></i><span id="status">Simulation live</span></span
-        ><button class="notes" id="notes">
-          <svg viewBox="0 0 20 20"><path d="M4 3h11v14H4zM7 3v14m2-10h4m-4 3h4" /></svg>Field notes
-        </button>
-      </div>
-    </header>
     <main id="stage">
       <canvas
         id="world"
         tabindex="0"
         aria-label="Interactive three-dimensional cutaway of Camden Town. Drag to orbit, scroll or pinch to zoom. Use the arrow keys to orbit."
       ></canvas>
-      <section class="title">
-        <div class="eyebrow"><b></b> London underground</div>
-        <h1>Camden Town<span>.</span></h1>
-        <p>Night-time station cutaway</p>
-      </section>
       <aside class="levels">
         <h2>Section view</h2>
         <div id="levels"></div>
@@ -55,7 +37,7 @@
         ><span class="divider"></span
         ><button id="home" aria-label="Reset view" title="Reset view"></button>
       </div>
-      <div id="loading" role="status">Constructing Camden Town…</div>
+      <div id="loading" role="status">Loading diorama…</div>
     </main>
     <footer>
       <div class="location">
@@ -68,34 +50,14 @@
         <span class="desktop">Drag to orbit <b>·</b> Scroll to zoom</span
         ><span class="touch">Drag to orbit <b>·</b> Pinch to zoom</span>
       </div>
-      <div class="time">
-        <span class="moon">☾</span> Local time <strong id="time">21:48</strong>
+      <div class="footer-end">
+        <div class="time" aria-label="Local time">
+          <span class="moon" aria-hidden="true">☾</span><span class="time-label">Local time</span>
+          <strong id="time">21:48</strong>
+        </div>
+        <a class="credit" href="https://stevemayne.com/">stevemayne.com</a>
       </div>
     </footer>
-    <dialog id="notebook">
-      <form method="dialog"><button aria-label="Close field notes" class="close">×</button></form>
-      <div class="eyebrow"><b></b>Field notes</div>
-      <h2>Camden Town</h2>
-      <p>
-        A night section through Camden High Street and the Northern line. The station layout and
-        depths are compressed to reveal the journey from pavement to platform.
-      </p>
-      <dl>
-        <dt>Street level</dt>
-        <dd>
-          Shop windows and street lamps light the crossing. Traffic waits while pedestrians pass.
-        </dd>
-        <dt>Ticket hall</dt>
-        <dd>Follow the stairs to the gates and the moving escalators down to the platform.</dd>
-        <dt>Upper platform</dt>
-        <dd>
-          Watch the headlights emerge from the tunnel. Passengers alight before the waiting crowd
-          boards.
-        </dd>
-        <dt>Deep line</dt>
-        <dd>A second train crosses under the main platform, visible through the exposed tunnel.</dd>
-      </dl>
-    </dialog>
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>
